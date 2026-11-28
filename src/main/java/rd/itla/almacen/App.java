@@ -193,9 +193,14 @@ class PrincipalFrame extends JFrame {
         JButton nuevo=new JButton("Nuevo"), actualizar=new JButton("Actualizar"),
             eliminar=new JButton("Eliminar"), cerrar=new JButton("Cerrar sesión");
         botones.add(nuevo);botones.add(actualizar);botones.add(eliminar);botones.add(cerrar);p.add(botones,BorderLayout.SOUTH);
-        nuevo.addActionListener(e->new RegistroDialog(this){ }.setVisible(true));
-        // Al volver del registro, actualizar el listado.
-        nuevo.addActionListener(e->SwingUtilities.invokeLater(this::cargar));
+        // Abrir el formulario y actualizar la tabla al cerrarlo.
+nuevo.addActionListener(e -> {
+    RegistroDialog dialogo = new RegistroDialog(this);
+    dialogo.setVisible(true);
+
+    // Actualizar automáticamente los usuarios.
+    cargar();
+});
         actualizar.addActionListener(e->actualizarSeleccionado());
         eliminar.addActionListener(e->eliminarSeleccionado());
         cerrar.addActionListener(e->{new LoginFrame().setVisible(true);dispose();});
